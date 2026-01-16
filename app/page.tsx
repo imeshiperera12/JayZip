@@ -29,58 +29,43 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-white">
       <Header language={language} onLanguageChange={handleLanguageChange} />
 
-      {/* Hero Section - Unique Main Page Banner */}
-      <section className="relative overflow-hidden py-20 md:py-28">
-        {/* Animated grid pattern background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-white">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `linear-gradient(rgba(201, 164, 50, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(201, 164, 50, 0.03) 1px, transparent 1px)`,
-            backgroundSize: '50px 50px',
-            animation: 'grid-move 20s linear infinite'
-          }}></div>
-        </div>
+      {/* Animated Lines Background - Applied to everything except hero */}
+      <div className="lines">
+        <div className="line"></div>
+        <div className="line"></div>
+        <div className="line"></div>
+        <div className="line"></div>
+        <div className="line"></div>
+        <div className="line"></div>
+        <div className="line"></div>
+        <div className="line"></div>
+        <div className="line"></div>
+        <div className="line"></div>
+      </div>
 
-        {/* Diagonal animated lines */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#c9a432]/30 to-transparent animate-slide-right"></div>
-          <div className="absolute top-1/4 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-[#c9a432]/20 to-transparent animate-slide-right" style={{ animationDelay: '1s' }}></div>
-          <div className="absolute top-1/2 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#c9a432]/30 to-transparent animate-slide-right" style={{ animationDelay: '2s' }}></div>
-          <div className="absolute top-3/4 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-[#c9a432]/20 to-transparent animate-slide-right" style={{ animationDelay: '3s' }}></div>
-        </div>
+      {/* Hero Section - Animated Banner */}
+      <section className="relative overflow-hidden py-20 md:py-28" style={{ zIndex: 10 }}>
+        {/* Animated gradient background */}
+        <div className="absolute inset-0 bg-gradient-animation"></div>
 
-        {/* Particle effects */}
-        <div className="absolute inset-0 overflow-hidden">
-          {[...Array(8)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-2 h-2 bg-[#c9a432] rounded-full opacity-20 animate-particle"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${i * 0.5}s`,
-                animationDuration: `${4 + Math.random() * 3}s`
-              }}
-            ></div>
-          ))}
-        </div>
-
-        {/* Glowing orbs */}
-        <div className="absolute top-20 left-20 w-64 h-64 bg-[#c9a432]/10 rounded-full blur-3xl animate-pulse-slow"></div>
-        <div className="absolute bottom-20 right-20 w-64 h-64 bg-[#c9a432]/10 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: '1.5s' }}></div>
+        {/* Wave animations */}
+        <div className="wave wave-1"></div>
+        <div className="wave wave-2"></div>
+        <div className="wave wave-3"></div>
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
             <div className="animate-fade-in-up">
               <h1
-                className="text-5xl md:text-6xl font-bold text-[#c9a432] mb-5"
+                className="text-5xl md:text-6xl font-bold text-[#c9a432] mb-5 drop-shadow-sm"
                 style={{ fontFamily: "Playfair Display, serif" }}
               >
                 {t.home.title}
               </h1>
-              <p className="text-xl md:text-2xl text-[#c9a432] font-semibold mb-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+              <p className="text-xl md:text-2xl text-[#c9a432] font-semibold mb-4 animate-fade-in-up drop-shadow-sm" style={{ animationDelay: '0.2s' }}>
                 {t.home.subtitle}
               </p>
-              <p className="text-lg text-gray-700 mb-8 max-w-2xl mx-auto animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+              <p className="text-lg text-gray-800 mb-8 max-w-2xl mx-auto animate-fade-in-up drop-shadow-sm" style={{ animationDelay: '0.4s' }}>
                 {t.home.description}
               </p>
               
@@ -112,7 +97,7 @@ export default function Home() {
         </div>
 
         {/* Bottom wave */}
-        <div className="absolute bottom-0 left-0 right-0">
+        <div className="absolute bottom-0 left-0 right-0 z-20">
           <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto">
             <path d="M0 80L60 73C120 67 240 53 360 47C480 40 600 40 720 43C840 47 960 53 1080 57C1200 60 1320 60 1380 60L1440 60V80H1380C1320 80 1200 80 1080 80C960 80 840 80 720 80C600 80 480 80 360 80C240 80 120 80 60 80H0V80Z" fill="white"/>
           </svg>
@@ -358,6 +343,171 @@ export default function Home() {
       <Footer language={language} />
 
       <style jsx>{`
+        /* Animated Lines Background */
+        .lines {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 100%;
+          margin: auto;
+          width: 90vw;
+          display: flex;
+          justify-content: space-between;
+          pointer-events: none;
+          z-index: 1;
+        }
+
+        .line {
+          position: relative;
+          width: 1px;
+          height: 100%;
+          overflow: hidden;
+        }
+
+        .line::after {
+          content: '';
+          display: block;
+          position: absolute;
+          height: 15vh;
+          width: 100%;
+          top: -50%;
+          left: 0;
+          animation: drop 15s 0s infinite;
+          animation-fill-mode: forwards;
+          animation-timing-function: cubic-bezier(0.4, 0.26, 0, 0.97);
+        }
+
+        /* Yellow/Gold shades for each line - variations of #c9a432 */
+        .line:nth-child(1)::after {
+          background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #c9a432 75%, #c9a432 100%);
+          animation-delay: 0.5s;
+        }
+
+        .line:nth-child(2)::after {
+          background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #d4b03f 75%, #d4b03f 100%);
+          animation-delay: 2s;
+        }
+
+        .line:nth-child(3)::after {
+          background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #b89628 75%, #b89628 100%);
+          animation-delay: 3.5s;
+        }
+
+        .line:nth-child(4)::after {
+          background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #e0c050 75%, #e0c050 100%);
+          animation-delay: 5s;
+        }
+
+        .line:nth-child(5)::after {
+          background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #c9a432 75%, #c9a432 100%);
+          animation-delay: 6.5s;
+        }
+
+        .line:nth-child(6)::after {
+          background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #a88920 75%, #a88920 100%);
+          animation-delay: 8s;
+        }
+
+        .line:nth-child(7)::after {
+          background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #d4b03f 75%, #d4b03f 100%);
+          animation-delay: 9.5s;
+        }
+
+        .line:nth-child(8)::after {
+          background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #c9a432 75%, #c9a432 100%);
+          animation-delay: 11s;
+        }
+
+        .line:nth-child(9)::after {
+          background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #b89628 75%, #b89628 100%);
+          animation-delay: 12.5s;
+        }
+
+        .line:nth-child(10)::after {
+          background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #e0c050 75%, #e0c050 100%);
+          animation-delay: 14s;
+        }
+
+        @keyframes drop {
+          0% {
+            top: -50%;
+          }
+          100% {
+            top: 110%;
+          }
+        }
+
+        @keyframes gradient {
+          0% {
+            background-position: 0% 0%;
+          }
+          50% {
+            background-position: 100% 100%;
+          }
+          100% {
+            background-position: 0% 0%;
+          }
+        }
+
+        .bg-gradient-animation {
+          background: linear-gradient(315deg, 
+            rgba(250, 248, 245, 1) 3%, 
+            rgba(201, 164, 50, 0.25) 38%, 
+            rgba(255, 255, 255, 0.9) 68%, 
+            rgba(201, 164, 50, 0.35) 98%
+          );
+          animation: gradient 15s ease infinite;
+          background-size: 400% 400%;
+          background-attachment: fixed;
+        }
+
+        .wave {
+          background: rgba(201, 164, 50, 0.25);
+          border-radius: 1000% 1000% 0 0;
+          position: absolute;
+          width: 200%;
+          height: 12em;
+          animation: wave 10s -3s linear infinite;
+          transform: translate3d(0, 0, 0);
+          opacity: 0.8;
+          bottom: 0;
+          left: 0;
+          z-index: 1;
+        }
+
+        .wave-2 {
+          bottom: -1.25em;
+          animation: wave 18s linear reverse infinite;
+          opacity: 0.7;
+          background: rgba(201, 164, 50, 0.18);
+        }
+
+        .wave-3 {
+          bottom: -2.5em;
+          animation: wave 20s -1s reverse infinite;
+          opacity: 0.6;
+          background: rgba(201, 164, 50, 0.12);
+        }
+
+        @keyframes wave {
+          2% {
+            transform: translateX(0);
+          }
+          25% {
+            transform: translateX(-25%);
+          }
+          50% {
+            transform: translateX(-50%);
+          }
+          75% {
+            transform: translateX(-25%);
+          }
+          100% {
+            transform: translateX(0);
+          }
+        }
+
         @keyframes fadeInUp {
           from {
             opacity: 0;
@@ -379,35 +529,9 @@ export default function Home() {
           50% { opacity: 0.8; }
         }
 
-        @keyframes grid-move {
-          0% { transform: translateY(0); }
-          100% { transform: translateY(50px); }
-        }
-
-        @keyframes slide-right {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(100%); }
-        }
-
-        @keyframes particle {
-          0% { 
-            transform: translateY(0) scale(1);
-            opacity: 0;
-          }
-          50% { 
-            opacity: 0.3;
-          }
-          100% { 
-            transform: translateY(-100px) scale(0);
-            opacity: 0;
-          }
-        }
-
         .animate-fade-in-up { animation: fadeInUp 1s ease-out forwards; }
         .animate-pulse-very-slow { animation: pulse-very-slow 4s ease-in-out infinite; }
         .animate-pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
-        .animate-slide-right { animation: slide-right 4s linear infinite; }
-        .animate-particle { animation: particle 5s ease-in-out infinite; }
       `}</style>
     </div>
   )
